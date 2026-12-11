@@ -15,6 +15,9 @@ public class CurveFitter {
      * @return the fitted cubic Bezier curves
      */
     public static List<List<Cubic>> fit(List<List<Point2D.Double>> points, double tolerance) {
+        if(!(tolerance>0)) {
+            throw new IllegalArgumentException("Tolerance Must be Postive");
+        }
         List<List<Cubic>> BezierCurves = new ArrayList<>();
         for(List<Point2D.Double> contour : points) {
             BezierCurves.add(makeCubic(contour, tolerance, null, null));
