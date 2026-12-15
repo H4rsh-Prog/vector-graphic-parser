@@ -3,6 +3,7 @@ package com.vgp.service;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import org.jspecify.annotations.Nullable;
 
@@ -18,8 +19,16 @@ public class CurveFitter {
         if(!(tolerance>0)) {
             throw new IllegalArgumentException("Tolerance Must be Postive");
         }
+        Objects.requireNonNull(points, "Contour List Must not be NULL");
+        if(points.isEmpty()) {
+            throw new IllegalArgumentException("Contour List Must have positive count of elements");
+        }
         List<List<Cubic>> BezierCurves = new ArrayList<>();
         for(List<Point2D.Double> contour : points) {
+            Objects.requireNonNull(contour, "Contour Element Must not be NULL");
+            if(contour.isEmpty()) {
+                throw new IllegalArgumentException("Contour Element Must have positive count of points");
+            }
             BezierCurves.add(makeCubic(contour, tolerance, null, null));
         }
         return BezierCurves;
